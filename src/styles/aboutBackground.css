@@ -53,7 +53,7 @@
 
 .about-background__principle {
 	margin-top: 14px;
-	color: var(--color-muted);
+	color: var(--color-text);
 }
 
 .about-background__text {
@@ -104,4 +104,5 @@
 	.about-background__link {
 		column-gap: 16px;
 	}
+
 }

@@ -23,7 +23,7 @@
 
 .story-header__title {
 	max-width: 850px;
-	font-size: clamp(62px, 7vw, 102px);
+	font-size: clamp(58px, 6vw, 88px);
 	text-wrap: balance;
 }
 
@@ -68,6 +68,8 @@
 	width: var(--story-content-width);
 	max-width: calc(100% - (var(--mobile-gutter) * 2));
 	margin: 88px auto 152px;
+	font-family: var(--font-sans);
+	font-size: 18px;
 }
 
 .story-content__layout > h3 {
@@ -87,6 +89,7 @@
 
 .story-content__layout > p {
 	margin: 0 0 22px;
+	font-family: inherit;
 	font-size: inherit;
 }
 
@@ -162,6 +165,7 @@
 		width: auto;
 		max-width: none;
 		margin: 64px var(--mobile-gutter) 96px;
+		font-size: 16px;
 	}
 
 	.story-content__layout > h3 {

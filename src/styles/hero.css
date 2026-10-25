@@ -23,7 +23,7 @@
 
 .hero h1 {
 	max-width: 940px;
-	font-size: clamp(58px, min(8vw, 11svh), 118px);
+	font-size: clamp(64px, 7vw, 102px);
 	text-wrap: balance;
 }
 
@@ -32,7 +32,6 @@
 }
 
 .hero-aside__text {
-	font-size: 16px;
 	color: var(--color-muted);
 }
 
@@ -62,8 +61,6 @@
 
 .hero-index span {
 	flex: 0 0 2ch;
-	color: var(--color-muted);
-	font-variant-numeric: tabular-nums;
 }
 
 .first-screen {
@@ -79,7 +76,7 @@
 	}
 
 	.hero h1 {
-		font-size: clamp(56px, min(7vw, 10svh), 68px);
+		font-size: 60px;
 	}
 }
 
@@ -98,12 +95,12 @@
 		row-gap: 40px;
 	}
 
-	.hero-aside {
-		padding-bottom: 0;
+	.hero h1 {
+		font-size: 58px;
 	}
 
-	.hero-aside__text {
-		font-size: 15px;
+	.hero-aside {
+		padding-bottom: 0;
 	}
 
 	.hero-index {

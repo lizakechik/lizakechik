@@ -18,7 +18,7 @@ const pathname = Astro.url.pathname;
 
 		<nav class="header-nav" aria-label="Основная навигация">
 			<a href="/stories" class:list={["text-caps", pathname.startsWith("/stories") && "is-current"]}>Истории</a>
-			<a href="/about" class:list={["text-caps", pathname === "/about" && "is-current"]}>Об авторе</a>
+			<a href="/about" class:list={["text-caps", pathname === "/about" && "is-current"]}>Об&nbsp;авторе</a>
 		</nav>
 
 		<button
@@ -33,7 +33,7 @@ const pathname = Astro.url.pathname;
 
 		<nav class="mobile-menu" aria-label="Мобильная навигация">
 			<a href="/stories" class:list={["text-caps", pathname.startsWith("/stories") && "is-current"]}>Истории</a>
-			<a href="/about" class:list={["text-caps", pathname === "/about" && "is-current"]}>Об авторе</a>
+			<a href="/about" class:list={["text-caps", pathname === "/about" && "is-current"]}>Об&nbsp;авторе</a>
 		</nav>
 	</div>
 </header>

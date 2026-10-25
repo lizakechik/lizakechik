@@ -14,7 +14,7 @@
 
 .site-footer__lead .section-kicker {
 	margin-bottom: 36px;
-	color: #aaa59d;
+	color: var(--color-on-dark-muted);
 }
 
 .site-footer__title {
@@ -32,7 +32,7 @@
 
 .site-footer__contact-label {
 	margin-bottom: 20px;
-	color: #aaa59d;
+	color: var(--color-on-dark-muted);
 }
 
 .site-footer__email {
@@ -54,12 +54,12 @@
 	justify-content: space-between;
 	gap: 24px;
 	padding-top: 28px;
-	border-top: 1px solid #3c3a36;
+	border-top: 1px solid var(--color-on-dark-divider);
 }
 
 .site-footer__copy,
 .site-footer__links a {
-	color: #aaa59d;
+	color: var(--color-on-dark-muted);
 	text-decoration: none;
 }
 
@@ -97,7 +97,7 @@
 	}
 
 	.site-footer__email {
-		font-size: 17px;
+		font-size: 16px;
 	}
 
 	.site-footer__bottom {

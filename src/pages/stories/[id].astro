@@ -23,7 +23,7 @@ const { story } = Astro.props;
 const { Content } = await render(story);
 const isBackgroundStory = story.data.section === "background";
 const backHref = isBackgroundStory ? `/about#${story.id}` : "/stories";
-const backLabel = isBackgroundStory ? "Об авторе" : "Все истории";
+const backLabel = isBackgroundStory ? "Об\u00A0авторе" : "Все истории";
 ---
 
 <BaseLayout title={story.data.title} description={story.data.description}>
@@ -78,7 +78,7 @@ const backLabel = isBackgroundStory ? "Об авторе" : "Все истори
 
 		<div class="story-header__divider"></div>
 
-		<article class="story-content text-small">
+		<article class="story-content">
 			<div class="story-content__layout">
 				<Content />
 			</div>

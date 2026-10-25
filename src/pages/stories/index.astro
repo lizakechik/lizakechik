@@ -41,9 +41,9 @@ const companies = Array.from(
 
 					<div class="stories-intro__content">
 						<p>
-							Здесь собраны истории о продуктах, исследованиях и решениях,
-							которые рождаются на пересечении интересов пользователя,
-							бизнеса и технологий.
+							Здесь собраны истории о&nbsp;продуктах, исследованиях и&nbsp;решениях,
+							которые рождаются на&nbsp;пересечении интересов пользователя,
+							бизнеса и&nbsp;технологий.
 						</p>
 
 					</div>
@@ -99,29 +99,31 @@ const companies = Array.from(
 								data-category={story.data.category.toLowerCase()}
 								data-company={story.data.company?.toLowerCase() ?? ""}
 							>
-								<span class="item-number">{String(index + 1).padStart(2, "0")}</span>
+								<a href={`/stories/${story.id}`} class="story-item__link">
+									<span class="item-number">{String(index + 1).padStart(2, "0")}</span>
 
-								<div class="story-item__body">
-                  <a href={`/stories/${story.id}`} class="story-item__link">
-                    <h4 class="story-item__title">
-                      {story.data.title}
-                    </h4>
+									<div class="story-item__body">
+										<h4 class="story-item__title">
+											{story.data.title}
+										</h4>
 
-                    <p class="story-item__description text-small">
-                      {story.data.description}
-                    </p>
+										<p class="story-item__description text-small">
+											{story.data.description}
+										</p>
 
-                    <p class="story-item__tags text-caps">
-                      {story.data.category}
-                      {story.data.company
-                        ? ` · ${story.data.company}`
-                        : ""}
-                      {story.data.date
-                        ? ` · ${story.data.date}`
-                        : ""}
-                    </p>
-                  </a>
-                </div>
+										<p class="story-item__tags text-caps">
+											{story.data.category}
+											{story.data.company
+												? ` · ${story.data.company}`
+												: ""}
+											{story.data.date
+												? ` · ${story.data.date}`
+												: ""}
+										</p>
+									</div>
+
+									<span class="story-item__arrow icon-arrow icon-arrow--external" aria-hidden="true"></span>
+								</a>
 							</article>
 						))
 					}

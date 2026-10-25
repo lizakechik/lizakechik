@@ -10,7 +10,7 @@
 	width: min(var(--page-width), calc(100% - (var(--page-gutter) * 2)));
 	margin-inline: auto;
 	display: grid;
-	grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
+	grid-template-columns: minmax(280px, 0.88fr) minmax(0, 1.12fr);
 	column-gap: 96px;
 }
 
@@ -23,7 +23,7 @@
 }
 
 .stories-heading h2 {
-	font-size: clamp(54px, 5vw, 76px);
+	font-size: clamp(58px, 6vw, 88px);
 }
 
 .stories-heading .arrow-link {
@@ -97,7 +97,7 @@
 	}
 
 	.stories-heading h2 {
-		font-size: 50px;
+		font-size: 52px;
 	}
 
 	.stories-heading .arrow-link {
@@ -116,7 +116,6 @@
 
 	.story-row__number {
 		padding-top: 7px;
-		font-size: 11px;
 	}
 
 	.story-row__desc {
