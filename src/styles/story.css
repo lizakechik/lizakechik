@@ -64,7 +64,6 @@
 }
 
 .story-content {
-	--section-divider-space: 80px;
 	width: var(--story-content-width);
 	max-width: calc(100% - (var(--mobile-gutter) * 2));
 	margin: 88px auto 152px;
@@ -73,13 +72,13 @@
 }
 
 .story-content__layout > h3 {
-	margin: 0 0 28px;
+	margin: 0 0 24px;
 	font-size: 39px;
 }
 
 .story-content__layout > h3 ~ h3 {
-	margin-top: var(--section-divider-space);
-	padding-top: var(--section-divider-space);
+	margin-top: 56px;
+	padding-top: 40px;
 	border-top: 1px solid var(--color-divider);
 }
 
@@ -161,7 +160,6 @@
 	}
 
 	.story-content {
-		--section-divider-space: 64px;
 		width: auto;
 		max-width: none;
 		margin: 64px var(--mobile-gutter) 96px;
@@ -170,7 +168,11 @@
 
 	.story-content__layout > h3 {
 		font-size: 32px;
-		margin-bottom: 24px;
+	}
+
+	.story-content__layout > h3 ~ h3 {
+		margin-top: 40px;
+		padding-top: 28px;
 	}
 
 	.story-content h5 {
