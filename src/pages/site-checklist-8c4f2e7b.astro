@@ -1,0 +1,468 @@
+---
+import "../styles/siteChecklist.css";
+
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface ChecklistItem {
+	id: string;
+	title: string;
+	description?: string;
+}
+
+interface ChecklistSection {
+	id: string;
+	title: string;
+	href?: string;
+	items: ChecklistItem[];
+}
+
+const stories = await getCollection("stories");
+
+const sections: ChecklistSection[] = [
+	{
+		id: "global",
+		title: "Общие элементы",
+		items: [
+			{ id: "header-desktop", title: "Хедер · десктоп" },
+			{ id: "header-mobile", title: "Хедер и меню · мобильная версия" },
+			{ id: "footer", title: "Футер" },
+			{ id: "page-transitions", title: "Переходы между страницами" },
+			{ id: "typography", title: "Типографика и цветовая система" },
+			{ id: "responsive", title: "Общая адаптивность и отсутствие горизонтального скролла" },
+			{ id: "seo", title: "Заголовки, описания и индексация страниц" },
+		],
+	},
+	{
+		id: "home",
+		title: "Главная",
+		href: "/",
+		items: [
+			{ id: "home-page", title: "Страница целиком" },
+			{ id: "home-hero", title: "Hero · первый экран" },
+			{ id: "home-manifesto", title: "Манифесто · О подходе" },
+			{ id: "home-featured", title: "Избранные истории" },
+			{ id: "home-about", title: "Превью · Об авторе" },
+		],
+	},
+	{
+		id: "stories-page",
+		title: "Истории",
+		href: "/stories",
+		items: [
+			{ id: "stories-page-full", title: "Страница целиком" },
+			{ id: "stories-intro", title: "Заглавный блок" },
+			{ id: "stories-list-desktop", title: "Список историй · десктоп" },
+			{ id: "stories-list-mobile", title: "Список историй · мобильная версия" },
+		],
+	},
+	{
+		id: "story-template",
+		title: "Шаблон отдельной истории",
+		items: [
+			{ id: "story-header", title: "Заглавный блок и метаданные" },
+			{ id: "story-content", title: "Типографика основного контента" },
+			{ id: "story-media", title: "Изображения и подписи" },
+			{ id: "story-quotes", title: "Цитаты" },
+			{ id: "story-back", title: "Возврат на прежнее место страницы" },
+		],
+	},
+	{
+		id: "stories-content",
+		title: "Готовность историй",
+		items: stories.map((story) => ({
+			id: `story-${story.id}`,
+			title: story.data.title,
+			description: `/stories/${story.id}`,
+		})),
+	},
+	{
+		id: "about",
+		title: "Об авторе",
+		href: "/about",
+		items: [
+			{ id: "about-page", title: "Страница целиком" },
+			{ id: "about-intro", title: "Первый экран" },
+			{ id: "about-background", title: "Мой бэкграунд" },
+			{ id: "about-now", title: "Текущая деятельность и интересы" },
+		],
+	},
+	{
+		id: "contact",
+		title: "Контакты",
+		href: "/contact",
+		items: [
+			{ id: "contact-page", title: "Страница целиком" },
+			{ id: "contact-intro", title: "Заглавный блок" },
+			{ id: "contact-methods", title: "Способы связи" },
+			{ id: "contact-links", title: "Рабочие ссылки на социальные сети" },
+		],
+	},
+	{
+		id: "resume",
+		title: "Резюме",
+		href: "/resume/elise-kechik-pm-7b4f9d2a6c81e3f5",
+		items: [
+			{ id: "resume-page", title: "Страница целиком" },
+			{ id: "resume-intro", title: "Заглавный блок и контакты" },
+			{ id: "resume-experience", title: "Опыт" },
+			{ id: "resume-education", title: "Образование" },
+			{ id: "resume-skills", title: "Навыки" },
+		],
+	},
+	{
+		id: "not-found",
+		title: "404",
+		href: "/404",
+		items: [
+			{ id: "not-found-page", title: "Страница целиком" },
+			{ id: "not-found-responsive", title: "Десктопная и мобильная композиция" },
+		],
+	},
+];
+
+const totalItems = sections.reduce((total, section) => total + section.items.length, 0);
+---
+
+<BaseLayout
+	title="Чек-лист сайта — Liza Kechik"
+	description="Внутренний чек-лист готовности сайта."
+	bodyClass="site-checklist-body"
+	noindex
+>
+	<main class="site-checklist">
+		<header class="site-checklist__header">
+			<div>
+				<p class="site-checklist__eyebrow text-caps">Внутренняя страница</p>
+				<h2>Чек-лист сайта</h2>
+				<p class="site-checklist__intro">
+					Страницы, блоки и&nbsp;материалы, которые нужно проверить перед публикацией.
+					Отметки сохраняются только в&nbsp;этом браузере.
+				</p>
+			</div>
+
+			<a class="site-checklist__home text-caps" href="/">Открыть сайт</a>
+		</header>
+
+		<section class="site-checklist__summary" aria-label="Сводка готовности">
+			<div class="site-checklist__summary-item" data-summary="not-ready">
+				<span class="site-checklist__summary-number">{totalItems}</span>
+				<span class="text-caps">Не готово</span>
+			</div>
+			<div class="site-checklist__summary-item" data-summary="almost">
+				<span class="site-checklist__summary-number">0</span>
+				<span class="text-caps">Почти готово</span>
+			</div>
+			<div class="site-checklist__summary-item" data-summary="ready">
+				<span class="site-checklist__summary-number">0</span>
+				<span class="text-caps">Готово финально</span>
+			</div>
+		</section>
+
+		<div class="site-checklist__progress" aria-hidden="true">
+			<span data-progress></span>
+		</div>
+
+		<div class="site-checklist__sections">
+			{
+				sections.map((section) => (
+					<section class="site-checklist__section" data-checklist-section={section.id}>
+						<header class="site-checklist__section-header">
+							<h3>{section.title}</h3>
+							<div class="site-checklist__section-meta">
+								<span class="text-caps" data-section-count>0 / {section.items.length}</span>
+								{section.href && (
+									<a href={section.href} target="_blank" rel="noreferrer" class="text-caps">
+										Открыть
+									</a>
+								)}
+							</div>
+						</header>
+
+						<div class="site-checklist__items">
+							{section.items.map((item) => (
+								<div
+									class="site-checklist__item"
+									data-checklist-item={`${section.id}:${item.id}`}
+									data-status="not-ready"
+								>
+									<div class="site-checklist__item-copy">
+										<p>{item.title}</p>
+										{item.description && <span>{item.description}</span>}
+									</div>
+
+									<div class="site-checklist__status" role="group" aria-label={`Статус: ${item.title}`}>
+										<button type="button" data-set-status="not-ready" aria-pressed="true">
+											<span aria-hidden="true"></span>
+											Не готово
+										</button>
+										<button type="button" data-set-status="almost" aria-pressed="false">
+											<span aria-hidden="true"></span>
+											Почти
+										</button>
+										<button type="button" data-set-status="ready" aria-pressed="false">
+											<span aria-hidden="true"></span>
+											Готово
+										</button>
+									</div>
+
+									<button
+										type="button"
+										class="site-checklist__remove text-caps"
+										data-remove-item
+										aria-label={`Убрать пункт: ${item.title}`}
+									>
+										Убрать
+									</button>
+								</div>
+							))}
+						</div>
+
+						<div class="site-checklist__add">
+							<button type="button" class="site-checklist__add-toggle text-caps" data-add-toggle>
+								Добавить пункт
+							</button>
+
+							<form class="site-checklist__add-form" data-add-form hidden>
+								<input
+									type="text"
+									name="title"
+									maxlength="120"
+									placeholder="Название нового пункта"
+									aria-label={`Новый пункт в разделе ${section.title}`}
+									required
+								/>
+								<button type="submit" class="text-caps">Добавить</button>
+								<button type="button" class="text-caps" data-add-cancel>Отмена</button>
+							</form>
+						</div>
+					</section>
+				))
+			}
+		</div>
+	</main>
+
+	<template id="site-checklist-item-template">
+		<div class="site-checklist__item" data-checklist-item data-status="not-ready" data-custom-item="true">
+			<div class="site-checklist__item-copy">
+				<p data-item-title></p>
+			</div>
+
+			<div class="site-checklist__status" role="group">
+				<button type="button" data-set-status="not-ready" aria-pressed="true">
+					<span aria-hidden="true"></span>
+					Не готово
+				</button>
+				<button type="button" data-set-status="almost" aria-pressed="false">
+					<span aria-hidden="true"></span>
+					Почти
+				</button>
+				<button type="button" data-set-status="ready" aria-pressed="false">
+					<span aria-hidden="true"></span>
+					Готово
+				</button>
+			</div>
+
+			<button type="button" class="site-checklist__remove text-caps" data-remove-item>
+				Убрать
+			</button>
+		</div>
+	</template>
+</BaseLayout>
+
+<script>
+	const STORAGE_KEY = "lizakechik-site-checklist-v1";
+	const CUSTOM_ITEMS_KEY = "lizakechik-site-checklist-custom-v1";
+	const REMOVED_ITEMS_KEY = "lizakechik-site-checklist-removed-v1";
+	type ChecklistStatus = "not-ready" | "almost" | "ready";
+	type CustomChecklistItem = {
+		id: string;
+		sectionId: string;
+		title: string;
+	};
+
+	function readStorage<T>(key: string, fallback: T): T {
+		try {
+			const value = window.localStorage.getItem(key);
+			return value ? JSON.parse(value) : fallback;
+		} catch {
+			return fallback;
+		}
+	}
+
+	const initChecklist = () => {
+		const checklist = document.querySelector<HTMLElement>(".site-checklist");
+		if (!checklist || checklist.dataset.initialized === "true") return;
+
+		checklist.dataset.initialized = "true";
+		const saved = readStorage<Record<string, ChecklistStatus>>(STORAGE_KEY, {});
+		const customItems = readStorage<CustomChecklistItem[]>(CUSTOM_ITEMS_KEY, []);
+		const removedItems = new Set(readStorage<string[]>(REMOVED_ITEMS_KEY, []));
+		const template = document.querySelector<HTMLTemplateElement>("#site-checklist-item-template");
+		const getItems = () => Array.from(
+			checklist.querySelectorAll<HTMLElement>("[data-checklist-item]"),
+		);
+
+		const saveCustomItems = () => {
+			window.localStorage.setItem(CUSTOM_ITEMS_KEY, JSON.stringify(customItems));
+		};
+
+		const saveRemovedItems = () => {
+			window.localStorage.setItem(REMOVED_ITEMS_KEY, JSON.stringify(Array.from(removedItems)));
+		};
+
+		const updateSummary = () => {
+			const counts: Record<ChecklistStatus, number> = {
+				"not-ready": 0,
+				almost: 0,
+				ready: 0,
+			};
+
+			const items = getItems();
+			items.forEach((item) => {
+				counts[item.dataset.status as ChecklistStatus] += 1;
+			});
+
+			(Object.keys(counts) as ChecklistStatus[]).forEach((status) => {
+				const summary = checklist.querySelector<HTMLElement>(`[data-summary="${status}"] .site-checklist__summary-number`);
+				if (summary) summary.textContent = String(counts[status]);
+			});
+
+			checklist.querySelectorAll<HTMLElement>("[data-checklist-section]").forEach((section) => {
+				const sectionItems = Array.from(section.querySelectorAll<HTMLElement>("[data-checklist-item]"));
+				const readyItems = sectionItems.filter((item) => item.dataset.status === "ready").length;
+				const count = section.querySelector<HTMLElement>("[data-section-count]");
+				if (count) count.textContent = `${readyItems} / ${sectionItems.length}`;
+			});
+
+			const progress = checklist.querySelector<HTMLElement>("[data-progress]");
+			const progressValue = items.length
+				? ((counts.ready + counts.almost * 0.5) / items.length) * 100
+				: 0;
+			if (progress) progress.style.width = `${progressValue}%`;
+		};
+
+		const setStatus = (item: HTMLElement, status: ChecklistStatus) => {
+			item.dataset.status = status;
+			item.querySelectorAll<HTMLButtonElement>("[data-set-status]").forEach((button) => {
+				button.setAttribute("aria-pressed", String(button.dataset.setStatus === status));
+			});
+
+			const id = item.dataset.checklistItem;
+			if (id) saved[id] = status;
+			window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+			updateSummary();
+		};
+
+		const removeItem = (item: HTMLElement) => {
+			const id = item.dataset.checklistItem;
+			if (!id) return;
+
+			if (item.dataset.customItem === "true") {
+				const customIndex = customItems.findIndex((customItem) => `${customItem.sectionId}:${customItem.id}` === id);
+				if (customIndex !== -1) customItems.splice(customIndex, 1);
+				saveCustomItems();
+			} else {
+				removedItems.add(id);
+				saveRemovedItems();
+			}
+
+			delete saved[id];
+			window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+			item.remove();
+			updateSummary();
+		};
+
+		const bindItem = (item: HTMLElement) => {
+			if (item.dataset.bound === "true") return;
+			item.dataset.bound = "true";
+
+			const id = item.dataset.checklistItem;
+			const initialStatus = id && saved[id] ? saved[id] : "not-ready";
+			setStatus(item, initialStatus);
+
+			item.querySelectorAll<HTMLButtonElement>("[data-set-status]").forEach((button) => {
+				button.addEventListener("click", () => {
+					setStatus(item, button.dataset.setStatus as ChecklistStatus);
+				});
+			});
+
+			item.querySelector<HTMLButtonElement>("[data-remove-item]")?.addEventListener("click", () => {
+				removeItem(item);
+			});
+		};
+
+		const createCustomItem = (customItem: CustomChecklistItem) => {
+			const section = checklist.querySelector<HTMLElement>(`[data-checklist-section="${customItem.sectionId}"]`);
+			const itemsContainer = section?.querySelector<HTMLElement>(".site-checklist__items");
+			if (!section || !itemsContainer || !template) return;
+
+			const fragment = template.content.cloneNode(true) as DocumentFragment;
+			const item = fragment.querySelector<HTMLElement>("[data-checklist-item]");
+			if (!item) return;
+
+			item.dataset.checklistItem = `${customItem.sectionId}:${customItem.id}`;
+			const title = item.querySelector<HTMLElement>("[data-item-title]");
+			if (title) title.textContent = customItem.title;
+			const status = item.querySelector<HTMLElement>(".site-checklist__status");
+			status?.setAttribute("aria-label", `Статус: ${customItem.title}`);
+			const removeButton = item.querySelector<HTMLButtonElement>("[data-remove-item]");
+			removeButton?.setAttribute("aria-label", `Убрать пункт: ${customItem.title}`);
+
+			itemsContainer.append(fragment);
+			bindItem(item);
+		};
+
+		getItems().forEach((item) => {
+			if (item.dataset.checklistItem && removedItems.has(item.dataset.checklistItem)) {
+				item.remove();
+			}
+		});
+
+		customItems.forEach(createCustomItem);
+		getItems().forEach(bindItem);
+
+		checklist.querySelectorAll<HTMLElement>("[data-checklist-section]").forEach((section) => {
+			const toggle = section.querySelector<HTMLButtonElement>("[data-add-toggle]");
+			const form = section.querySelector<HTMLFormElement>("[data-add-form]");
+			const cancel = section.querySelector<HTMLButtonElement>("[data-add-cancel]");
+			const input = form?.querySelector<HTMLInputElement>("input[name='title']");
+			if (!toggle || !form || !input) return;
+
+			const closeForm = () => {
+				form.hidden = true;
+				toggle.hidden = false;
+				form.reset();
+			};
+
+			toggle.addEventListener("click", () => {
+				toggle.hidden = true;
+				form.hidden = false;
+				input.focus();
+			});
+
+			cancel?.addEventListener("click", closeForm);
+			form.addEventListener("submit", (event) => {
+				event.preventDefault();
+				const title = input.value.trim();
+				const sectionId = section.dataset.checklistSection;
+				if (!title || !sectionId) return;
+
+				const customItem: CustomChecklistItem = {
+					id: `custom-${window.crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`}`,
+					sectionId,
+					title,
+				};
+				customItems.push(customItem);
+				saveCustomItems();
+				createCustomItem(customItem);
+				closeForm();
+				updateSummary();
+			});
+		});
+
+		updateSummary();
+	};
+
+	document.addEventListener("astro:page-load", initChecklist);
+</script>

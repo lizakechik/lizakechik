@@ -5,6 +5,7 @@ date: "2018 - 2019"
 role: "Product Owner"
 category: "Strategy"
 featured: true
+excludeFromStories: false
 image: "/images/stories/nutmix-everyday-cover.png"
 ---
 

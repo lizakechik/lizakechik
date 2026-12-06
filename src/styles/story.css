@@ -69,7 +69,7 @@
 	max-width: calc(100% - (var(--mobile-gutter) * 2));
 	margin: 88px auto 152px;
 	font-family: var(--font-sans);
-	font-size: 18px;
+	font-size: 17px;
 }
 
 .story-content__layout > h3 {

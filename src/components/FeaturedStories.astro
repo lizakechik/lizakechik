@@ -4,15 +4,15 @@ import "../styles/featuredStories.css";
 import { getCollection } from "astro:content";
 
 const stories = (await getCollection("stories")).filter(
-	(story) => story.data.section === "stories" && story.data.featured,
+	(story) => story.data.featured,
 );
 ---
 
 <section class="stories-section">
 	<div class="stories-container">
 		<div class="stories-heading">
-			<p class="stories-label text-caps section-kicker">Избранное</p>
-			<h2>Продуктовые<br>истории</h2>
+			<p class="stories-label text-caps section-kicker">Что, как и почему</p>
+			<h2>Продуктовые<br />истории</h2>
 			<a href="/stories" class="text-caps arrow-link">
 				Смотреть все
 				<span class="icon-arrow" aria-hidden="true"></span>

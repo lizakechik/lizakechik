@@ -9,16 +9,44 @@ import Footer from "../components/Footer.astro";
 	<Header />
 
 	<main class="contact-page">
-		<div class="container contact-page__inner">
-			<p class="text-caps section-kicker">Контакты</p>
-			<h2>Давайте обсудим продукт, задачу или&nbsp;идею.</h2>
+		<section class="contact-intro">
+			<div class="container">
+				<p class="contact-intro__label text-caps section-kicker">Контакты</p>
 
-			<div class="contact-page__links">
-				<a href="mailto:hello@lizakechik.com">hello@lizakechik.com <span class="icon-arrow icon-arrow--external" aria-hidden="true"></span></a>
-				<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn <span class="icon-arrow icon-arrow--external" aria-hidden="true"></span></a>
-				<a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram <span class="icon-arrow icon-arrow--external" aria-hidden="true"></span></a>
+				<div class="contact-intro__layout">
+					<h2 class="contact-intro__heading">Продолжим разговор</h2>
+
+					<div class="contact-intro__content">
+						<p>
+							Если хотите обсудить сотрудничество, продуктовую задачу
+							или&nbsp;обменяться профессиональным опытом, напишите мне.
+						</p>
+					</div>
+				</div>
 			</div>
-		</div>
+		</section>
+
+		<section class="contact-methods">
+			<div class="container">
+				<div class="contact-methods__inner" aria-label="Способы связи">
+					<a href="mailto:hello@lizakechik.com" class="contact-method">
+						<span class="contact-method__label text-caps">Почта</span>
+						<span class="contact-method__value">hello@lizakechik.com</span>
+						<span class="icon-arrow icon-arrow--external" aria-hidden="true"></span>
+					</a>
+
+					<div class="contact-method contact-method--placeholder">
+						<span class="contact-method__label text-caps">Telegram</span>
+						<span class="contact-method__value">Ссылка появится позже</span>
+					</div>
+
+					<div class="contact-method contact-method--placeholder">
+						<span class="contact-method__label text-caps">LinkedIn</span>
+						<span class="contact-method__value">Ссылка появится позже</span>
+					</div>
+				</div>
+			</div>
+		</section>
 	</main>
 
 	<Footer />

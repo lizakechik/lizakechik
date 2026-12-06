@@ -127,7 +127,7 @@
 		padding: 0 64px 0 var(--mobile-gutter);
 		align-items: center;
 		justify-content: flex-start;
-		gap: 24px;
+		gap: clamp(14px, 4vw, 24px);
 		background: var(--color-background);
 		white-space: nowrap;
 		visibility: hidden;

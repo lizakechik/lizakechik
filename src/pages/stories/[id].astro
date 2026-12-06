@@ -35,7 +35,7 @@ const backLabel = isBackgroundStory ? "Об\u00A0авторе" : "Все ист�
 				<a
 					href={backHref}
 					class="text-caps arrow-link arrow-link--back"
-					data-history-back={isBackgroundStory ? "" : undefined}
+					data-history-back
 				>
 					<span class="icon-arrow icon-arrow--back" aria-hidden="true"></span>
 					{backLabel}
@@ -89,21 +89,30 @@ const backLabel = isBackgroundStory ? "Об\u00A0авторе" : "Все ист�
 </BaseLayout>
 
 <script>
-	const historyBackLink = document.querySelector<HTMLAnchorElement>(
-		"[data-history-back]",
-	);
+	const initHistoryBackLink = () => {
+		const historyBackLink = document.querySelector<HTMLAnchorElement>(
+			"[data-history-back]",
+		);
 
-	historyBackLink?.addEventListener("click", (event) => {
-		if (!document.referrer) return;
+		if (!historyBackLink || historyBackLink.dataset.historyBackInitialized === "true") {
+			return;
+		}
 
-		const referrer = new URL(document.referrer);
-		const cameFromAbout =
-			referrer.origin === window.location.origin &&
-			referrer.pathname.replace(/\/$/, "") === "/about";
+		historyBackLink.dataset.historyBackInitialized = "true";
+		historyBackLink.addEventListener("click", (event) => {
+			const historyIndex = window.history.state?.index;
+			const hasRouterHistory =
+				typeof historyIndex === "number" && historyIndex > 0;
+			const hasInternalReferrer = document.referrer
+				? new URL(document.referrer).origin === window.location.origin
+				: false;
 
-		if (!cameFromAbout) return;
+			if (!hasRouterHistory && !hasInternalReferrer) return;
 
-		event.preventDefault();
-		window.history.back();
-	});
+			event.preventDefault();
+			window.history.back();
+		});
+	};
+
+	document.addEventListener("astro:page-load", initHistoryBackLink);
 </script>

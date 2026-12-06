@@ -4,7 +4,8 @@ description: "О профессиональной траектории от ан
 date: "2026"
 role: "Product Manager"
 category: "Бэкграунд"
-featured: false
+featured: true
+excludeFromStories: false
 section: "background"
 ---
 

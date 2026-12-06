@@ -30,6 +30,7 @@
 html {
 	margin: 0;
 	padding: 0;
+	background-color: var(--color-background);
 	scroll-behavior: smooth;
 }
 
@@ -191,6 +192,34 @@ p {
 
 /* Motion */
 
+@keyframes page-fade-out {
+	from {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes page-fade-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+::view-transition-old(root) {
+	animation: 160ms ease-out both page-fade-out;
+}
+
+::view-transition-new(root) {
+	animation: 240ms ease-out both page-fade-in;
+}
+
 [data-reveal] {
 	opacity: 0;
 	transform: translateY(12px);
@@ -282,5 +311,10 @@ img[data-image-reveal].is-loaded {
 		opacity: 1;
 		transform: none;
 		transition: none;
+	}
+
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none;
 	}
 }

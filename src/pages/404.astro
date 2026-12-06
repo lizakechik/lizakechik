@@ -1,0 +1,49 @@
+---
+import "../styles/notFound.css";
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+---
+
+<BaseLayout
+	title="Страница не найдена — Liza Kechik"
+	description="Запрошенная страница не найдена."
+>
+	<Header />
+
+	<main class="not-found-page">
+		<section class="not-found">
+			<div class="container not-found__inner">
+				<p class="not-found__label text-caps section-kicker">
+					Страница не&nbsp;найдена
+				</p>
+
+				<div class="not-found__layout">
+					<h2 class="not-found__code" aria-label="Ошибка 404">404</h2>
+
+					<div class="not-found__content">
+						<p class="not-found__message">
+							Этой страницы нет в&nbsp;текущей главе.
+						</p>
+
+						<p class="not-found__description text-small">
+							Возможно, ссылка устарела или адрес был набран неверно.
+						</p>
+
+						<nav class="not-found__actions" aria-label="Куда перейти">
+							<a href="/" class="text-caps arrow-link">
+								На главную
+								<span class="icon-arrow" aria-hidden="true"></span>
+							</a>
+
+							<a href="/stories" class="text-caps arrow-link">
+								Смотреть истории
+								<span class="icon-arrow" aria-hidden="true"></span>
+							</a>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+</BaseLayout>

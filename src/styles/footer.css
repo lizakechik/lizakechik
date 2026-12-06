@@ -1,112 +1,52 @@
 .site-footer {
-	padding: 88px 0 32px;
-	background: var(--color-heading);
-	color: var(--color-background);
+	padding: 32px 0;
+	border-top: 1px solid var(--color-divider);
+	background: var(--color-background);
+	color: var(--color-text);
 }
 
-.site-footer__lead {
-	display: grid;
-	grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
-	column-gap: 112px;
-	align-items: end;
-	padding-bottom: 88px;
-}
-
-.site-footer__lead .section-kicker {
-	margin-bottom: 36px;
-	color: var(--color-on-dark-muted);
-}
-
-.site-footer__title {
-	max-width: 680px;
-	font-family: var(--font-serif);
-	font-size: 40px;
-	font-weight: 400;
-	line-height: 1.18;
-	letter-spacing: -0.025em;
-}
-
-.site-footer__contact {
-	padding-bottom: 5px;
-}
-
-.site-footer__contact-label {
-	margin-bottom: 20px;
-	color: var(--color-on-dark-muted);
-}
-
-.site-footer__email {
-	color: inherit;
-	font-family: var(--font-sans);
-	font-size: 18px;
-	font-weight: 500;
-	letter-spacing: 0;
-}
-
-.site-footer__email .icon-arrow {
-	width: 28px;
-	height: 16px;
-}
-
-.site-footer__bottom {
+.site-footer__inner {
+	width: 100%;
+	padding: 0 var(--page-gutter);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 24px;
-	padding-top: 28px;
-	border-top: 1px solid var(--color-on-dark-divider);
 }
 
 .site-footer__copy,
-.site-footer__links a {
-	color: var(--color-on-dark-muted);
+.site-footer__nav a {
+	color: var(--color-muted);
 	text-decoration: none;
 }
 
-.site-footer__links {
+.site-footer__nav {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 32px;
+	gap: 36px;
 }
 
-.site-footer__links a {
+.site-footer__nav a {
 	transition: color 0.2s ease;
 }
 
-.site-footer__links a:hover {
-	color: var(--color-background);
+.site-footer__nav a:hover {
+	color: var(--color-text);
 }
 
 @media (max-width: 767px) {
 	.site-footer {
-		padding: 64px 0 28px;
+		padding: 28px 0;
 	}
 
-	.site-footer__lead {
-		grid-template-columns: 1fr;
-		row-gap: 48px;
-		padding-bottom: 64px;
-	}
-
-	.site-footer__lead .section-kicker {
-		margin-bottom: 28px;
-	}
-
-	.site-footer__title {
-		font-size: 32px;
-	}
-
-	.site-footer__email {
-		font-size: 16px;
-	}
-
-	.site-footer__bottom {
+	.site-footer__inner {
+		padding-inline: var(--mobile-gutter);
 		align-items: flex-start;
 		flex-direction: column;
-		gap: 24px;
+		gap: 20px;
 	}
 
-	.site-footer__links {
-		gap: 24px;
+	.site-footer__nav {
+		gap: clamp(14px, 4vw, 24px);
 	}
 }

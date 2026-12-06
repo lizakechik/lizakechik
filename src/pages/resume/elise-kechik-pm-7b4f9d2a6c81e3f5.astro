@@ -1,0 +1,304 @@
+---
+import "../../styles/resume.css";
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+---
+
+<BaseLayout
+	title="Елизавета Кечик — Product Manager"
+	description="Профессиональный опыт, образование и навыки Елизаветы Кечик, Product Manager."
+	bodyClass="resume-body"
+	noindex
+>
+	<Header />
+
+	<main class="resume-page">
+		<section class="resume-hero">
+			<div class="container">
+				<p class="resume-hero__label text-caps section-kicker">Резюме</p>
+
+				<div class="resume-hero__layout">
+					<div class="resume-hero__main">
+						<h2 class="resume-hero__title">Елизавета<br />Кечик</h2>
+						<p class="resume-hero__role">Product Manager</p>
+
+						<p class="resume-hero__summary">
+							Product Manager с&nbsp;бэкграундом в&nbsp;продуктовом дизайне,
+							аналитике и&nbsp;технологиях. Сначала разбираюсь в&nbsp;контексте
+							и&nbsp;только затем ищу решение — на&nbsp;стыке пользовательских
+							задач, бизнес-контекста и&nbsp;технических ограничений.
+						</p>
+					</div>
+
+					<aside class="resume-contact" aria-label="Контактная информация">
+						<div class="resume-contact__item">
+							<span class="text-caps">Локация</span>
+							<p>Москва</p>
+						</div>
+
+						<div class="resume-contact__item">
+							<span class="text-caps">Почта</span>
+							<a href="mailto:elizaveta.kechik@gmail.com">
+								elizaveta.kechik@gmail.com
+							</a>
+						</div>
+
+						<div class="resume-contact__item">
+							<span class="text-caps">Телефон</span>
+							<a href="tel:+79261999199">+7&nbsp;926&nbsp;199-91-99</a>
+						</div>
+
+						<div class="resume-contact__item">
+							<span class="text-caps">Формат</span>
+							<p>Москва · переезд и&nbsp;командировки возможны</p>
+						</div>
+					</aside>
+				</div>
+			</div>
+		</section>
+
+		<div class="container resume-layout">
+			<aside class="resume-index">
+				<nav aria-label="Разделы резюме">
+					<a href="#experience" class="text-caps">Опыт</a>
+					<a href="#education" class="text-caps">Образование</a>
+					<a href="#skills" class="text-caps">Навыки</a>
+				</nav>
+			</aside>
+
+			<div class="resume-content">
+				<section class="resume-section" id="experience">
+					<p class="resume-section__label text-caps">Опыт работы · 12+ лет</p>
+					<h3>Опыт</h3>
+
+					<div class="resume-experience">
+						<article class="resume-role resume-role--current">
+							<div class="resume-role__meta">
+								<p class="resume-role__period">Август 2025 —<br />настоящее время</p>
+								<p class="resume-role__location text-small">Москва</p>
+							</div>
+
+							<div class="resume-role__content">
+								<p class="resume-role__company text-caps">BORK</p>
+								<h4>Product Manager</h4>
+
+								<p class="resume-role__lead text-small">
+									Отвечаю за&nbsp;развитие оформления и&nbsp;сопровождения заказов
+									на&nbsp;российских и&nbsp;региональных сайтах BORK: корзину, checkout,
+									личный кабинет и&nbsp;сервисные сценарии. Работаю с&nbsp;клиентским
+									опытом, серверной бизнес-логикой и&nbsp;интеграциями.
+								</p>
+
+								<ul class="resume-list">
+									<li>Формирую и&nbsp;приоритизирую бэклог с&nbsp;учётом пользовательской ценности, бизнес-задач, технических ограничений и&nbsp;устойчивости системы.</li>
+									<li>Прорабатываю бизнес-логику и&nbsp;пользовательские сценарии, формулирую продуктовые и&nbsp;функциональные требования.</li>
+									<li>Управляю delivery кросс-функциональной команды из&nbsp;7 специалистов: 4 разработчиков, 2 QA и&nbsp;дизайнера.</li>
+									<li>Координирую зависимости со&nbsp;смежными командами, внутренними системами, бизнес-заказчиками и&nbsp;внешними контрагентами.</li>
+									<li>Развиваю единый продукт для нескольких рынков с&nbsp;учётом региональных особенностей оплаты, логистики и&nbsp;сервиса.</li>
+								</ul>
+							</div>
+						</article>
+
+						<article class="resume-role">
+							<div class="resume-role__meta">
+								<p class="resume-role__period">Май 2022 —<br />август 2025</p>
+								<p class="resume-role__location text-small">Москва</p>
+							</div>
+
+							<div class="resume-role__content">
+								<p class="resume-role__company text-caps">BORK</p>
+								<h4>Senior Product Designer</h4>
+
+								<p class="resume-role__lead text-small">
+									Развивала ключевые e-commerce сценарии: корзину, checkout
+									и&nbsp;личный кабинет. Вела задачи от&nbsp;анализа проблемы
+									и&nbsp;пользовательских данных до&nbsp;проверки гипотез
+									и&nbsp;сопровождения реализации.
+								</p>
+
+								<ul class="resume-list">
+									<li>Анализировала продуктовые метрики, пользовательское поведение и&nbsp;обратную связь, выявляя проблемные места и&nbsp;точки роста.</li>
+									<li>Формировала и&nbsp;проверяла продуктовые и&nbsp;UX-гипотезы через исследования и&nbsp;пользовательское тестирование.</li>
+									<li>Прорабатывала пользовательские сценарии и&nbsp;бизнес-логику вместе с&nbsp;Product Manager, аналитиками, разработкой и&nbsp;бизнесом.</li>
+									<li>Провела редизайн корзины, checkout и&nbsp;личного кабинета; изменения сопровождались ростом конверсии, точные показатели под NDA.</li>
+								</ul>
+							</div>
+						</article>
+
+						<article class="resume-role">
+							<div class="resume-role__meta">
+								<p class="resume-role__period">Июнь 2021 —<br />март 2022</p>
+								<p class="resume-role__location text-small">Проектная деятельность</p>
+							</div>
+
+							<div class="resume-role__content">
+								<p class="resume-role__company text-caps">Независимые проекты</p>
+								<h4>Product Designer / Analyst</h4>
+
+								<ul class="resume-list">
+									<li>Разработала интерфейс программы для конвертации учебных планов РУДН.</li>
+									<li>Создала сайт на&nbsp;Webflow: от&nbsp;исследования и&nbsp;структуры до&nbsp;дизайна, контента, вёрстки и&nbsp;тестирования.</li>
+									<li>Провела UX-аудит телемедицинского сервиса и&nbsp;подготовила рекомендации по&nbsp;улучшению пользовательского опыта.</li>
+								</ul>
+							</div>
+						</article>
+
+						<article class="resume-role">
+							<div class="resume-role__meta">
+								<p class="resume-role__period">Ноябрь 2019 —<br />январь 2021</p>
+								<p class="resume-role__location text-small">Москва</p>
+							</div>
+
+							<div class="resume-role__content">
+								<p class="resume-role__company text-caps">SOKOLOV</p>
+								<h4>UX / Product Designer</h4>
+
+								<p class="resume-role__lead text-small">
+									Работала над развитием интернет-магазина с&nbsp;фокусом
+									на&nbsp;пользовательский опыт и&nbsp;концептуальное проектирование
+									новых функций.
+								</p>
+
+								<ul class="resume-list">
+									<li>Анализировала продуктовые метрики, поведение пользователей и&nbsp;конкурентные решения, формировала и&nbsp;проверяла гипотезы.</li>
+									<li>Переработала UX главной страницы, каталога, карточки товара и&nbsp;оформления заказа.</li>
+									<li>Разработала концепцию и&nbsp;прототип сервиса «Конструктор украшений».</li>
+								</ul>
+							</div>
+						</article>
+
+						<article class="resume-role">
+							<div class="resume-role__meta">
+								<p class="resume-role__period">Октябрь 2016 —<br />ноябрь 2019</p>
+								<p class="resume-role__location text-small">Проектная деятельность</p>
+							</div>
+
+							<div class="resume-role__content">
+								<p class="resume-role__company text-caps">Собственные и цифровые проекты</p>
+								<h4>Product Generalist</h4>
+
+								<p class="resume-role__lead text-small">
+									Работала над проектами от&nbsp;исследования рынка и&nbsp;пользователей
+									до&nbsp;разработки концепции и&nbsp;реализации решения.
+								</p>
+
+								<ul class="resume-list">
+									<li>NUTMIX Everyday — исследование рынка, концепция продукта, прототипирование и&nbsp;дизайн.</li>
+									<li>Программа для генерации документов для РУДН, зарегистрированная в&nbsp;Роспатенте.</li>
+									<li>Приложение-калькулятор для научной лаборатории.</li>
+								</ul>
+							</div>
+						</article>
+
+						<article class="resume-role resume-role--compact">
+							<div class="resume-role__meta">
+								<p class="resume-role__period">Ноябрь 2014 —<br />июнь 2016</p>
+								<p class="resume-role__location text-small">Москва</p>
+							</div>
+
+							<div class="resume-role__content">
+								<p class="resume-role__company text-caps">Алкогольная Сибирская группа</p>
+								<h4>Analyst</h4>
+								<p class="resume-role__lead text-small">
+									Управляла процессом планирования, формировала планы продаж,
+									готовила аналитику и&nbsp;координировала работу 6 аналитиков.
+									Выстроила систему планирования для сегментов, составлявших 60%
+									продаж компании, и&nbsp;автоматизировала периодическую отчётность.
+								</p>
+							</div>
+						</article>
+
+						<article class="resume-role resume-role--compact">
+							<div class="resume-role__meta">
+								<p class="resume-role__period">Июнь 2013 —<br />январь 2014</p>
+								<p class="resume-role__location text-small">Москва</p>
+							</div>
+
+							<div class="resume-role__content">
+								<p class="resume-role__company text-caps">Coca-Cola HBC Russia</p>
+								<h4>Analyst</h4>
+								<p class="resume-role__lead text-small">
+									Прогнозировала продажи федеральных сетей и&nbsp;анализировала данные.
+									Многократно выходила в&nbsp;лидеры по&nbsp;точности прогнозирования
+									и&nbsp;вывела одну из&nbsp;сетей в&nbsp;топ-3 по&nbsp;точности планирования.
+								</p>
+							</div>
+						</article>
+					</div>
+				</section>
+
+				<section class="resume-section" id="education">
+					<p class="resume-section__label text-caps">Основа и развитие</p>
+					<h3>Образование</h3>
+
+					<div class="resume-education">
+						<article class="resume-education__item">
+							<p class="resume-education__year text-caps">2015 · Магистр</p>
+							<div>
+								<h4>Российский университет дружбы народов</h4>
+								<p class="text-small">Фундаментальная информатика и&nbsp;информационные технологии</p>
+							</div>
+						</article>
+
+						<article class="resume-education__item">
+							<p class="resume-education__year text-caps">2012 · Бакалавр</p>
+							<div>
+								<h4>Российский университет дружбы народов</h4>
+								<p class="text-small">Прикладная математика и&nbsp;информатика</p>
+							</div>
+						</article>
+					</div>
+
+					<div class="resume-learning">
+						<p class="resume-subsection-title text-caps">Дополнительное обучение</p>
+
+						<div class="resume-learning__list">
+							<div class="resume-learning__item">
+								<span class="text-caps">2024</span>
+								<p>Прокачка UI Skills · FAANG+ Careers</p>
+							</div>
+							<div class="resume-learning__item">
+								<span class="text-caps">2023</span>
+								<p>Продакт-менеджмент · Школа продактов HeadHunter</p>
+							</div>
+							<div class="resume-learning__item">
+								<span class="text-caps">2022</span>
+								<p>Google UX Design Professional Certificate</p>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section class="resume-section" id="skills">
+					<p class="resume-section__label text-caps">Профессиональный инструментарий</p>
+					<h3>Навыки</h3>
+
+					<div class="resume-skills">
+						<div class="resume-skill">
+							<p class="text-caps">Продукт</p>
+							<p class="text-small">Product Management, Product Discovery, Product Analytics, roadmap, управление и&nbsp;приоритизация бэклога, продуктовые требования.</p>
+						</div>
+
+						<div class="resume-skill">
+							<p class="text-caps">Исследования и аналитика</p>
+							<p class="text-small">Анализ пользовательского поведения, UX-исследования, A/B-тесты, анализ требований, Google Analytics, Яндекс.Метрика.</p>
+						</div>
+
+						<div class="resume-skill">
+							<p class="text-caps">Взаимодействие</p>
+							<p class="text-small">Stakeholder Management, работа с&nbsp;кросс-функциональными командами, Figma.</p>
+						</div>
+
+						<div class="resume-skill">
+							<p class="text-caps">Языки</p>
+							<p class="text-small">Русский — родной · Английский — B2 · Французский — A2</p>
+						</div>
+					</div>
+
+					<p class="resume-references text-small">Рекомендации доступны по&nbsp;запросу.</p>
+				</section>
+			</div>
+		</div>
+	</main>
+</BaseLayout>

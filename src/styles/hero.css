@@ -69,6 +69,13 @@
 	flex-direction: column;
 }
 
+@media (min-width: 1024px) {
+	.hero-main {
+		align-items: flex-end;
+		padding-bottom: 88px;
+	}
+}
+
 @media (min-width: 768px) and (max-width: 1023px) {
 	.hero-layout {
 		grid-template-columns: minmax(0, 1.6fr) minmax(230px, 0.7fr);

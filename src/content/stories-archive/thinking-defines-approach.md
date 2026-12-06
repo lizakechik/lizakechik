@@ -5,6 +5,7 @@ date: "2026"
 role: "Product Manager"
 category: "Подход"
 featured: false
+excludeFromStories: false
 section: "background"
 ---
 

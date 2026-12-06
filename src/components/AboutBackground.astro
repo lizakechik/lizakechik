@@ -5,15 +5,13 @@ const backgroundItems: {
 	label: string;
 	title: string;
 	paragraphs: string[];
-	href: string;
 }[] = [
 	{
 		label: "Знания",
 		title: "Закладывают основу",
 		paragraphs: [
-			"Для меня знания — это не\u00A0набор фактов, а\u00A0опора, которая позволяет глубже понимать предмет и\u00A0уверенно двигаться дальше. Мне важно не\u00A0просто узнать новое, а\u00A0понять, как это работает.",
+			"Для меня знания — это не\u00A0набор фактов, а\u00A0опора, которая позволяет глубже понимать предмет, видеть взаимосвязи и\u00A0уверенно двигаться дальше. Мне важно не\u00A0просто узнать новое, а\u00A0понять, как это работает и\u00A0где может быть полезно.",
 		],
-		href: "/stories/knowledge-as-foundation",
 	},
 	{
 		label: "Опыт",
@@ -21,7 +19,6 @@ const backgroundItems: {
 		paragraphs: [
 			"За свою карьеру я успела поработать в\u00A0разных ролях. Начинала с\u00A0аналитики данных, позже занималась собственными проектами, проектировала пользовательский опыт, а\u00A0со временем перешла к\u00A0управлению продуктом.",
 		],
-		href: "/stories/experience-shapes-perspective",
 	},
 	{
 		label: "Интересы",
@@ -29,7 +26,6 @@ const backgroundItems: {
 		paragraphs: [
 			"Продуктовая работа требует широкого взгляда, поэтому мне важно сохранять любопытство за\u00A0пределами своей профессии. Я люблю пробовать новое, погружаться в\u00A0незнакомые темы и\u00A0расширять профессиональный контекст.",
 		],
-		href: "/stories/interests-expand-perspective",
 	},
 	{
 		label: "Мышление",
@@ -37,7 +33,6 @@ const backgroundItems: {
 		paragraphs: [
 			"Мне важно сначала понять, что именно мы пытаемся решить. В\u00A0сложных задачах легко увлечься деталями, не\u00A0договорившись о\u00A0самой проблеме. Поэтому я стараюсь отступить на\u00A0шаг назад, разобраться в\u00A0контексте и\u00A0найти главный вопрос.",
 		],
-		href: "/stories/thinking-defines-approach",
 	},
 ];
 ---
@@ -51,27 +46,20 @@ const backgroundItems: {
 		<div class="about-background__list">
 			{
 				backgroundItems.map((item) => (
-					<article
-						id={item.href.replace("/stories/", "")}
-						class="about-background__item"
-					>
-						<a href={item.href} class="about-background__link">
-							<div class="about-background__content">
-								<h4 class="about-background__title">
-									{item.label}
-								</h4>
+					<article class="about-background__item">
+						<div class="about-background__content">
+							<h4 class="about-background__title">
+								{item.label}
+							</h4>
 
-								<p class="about-background__principle text-caps">{item.title}</p>
+							<p class="about-background__principle text-caps">{item.title}</p>
 
-								<div class="about-background__text">
-									{item.paragraphs.map((paragraph) => (
-										<p class="text-small">{paragraph}</p>
-									))}
-								</div>
+							<div class="about-background__text">
+								{item.paragraphs.map((paragraph) => (
+									<p class="text-small">{paragraph}</p>
+								))}
 							</div>
-
-							<span class="about-background__arrow icon-arrow icon-arrow--external" aria-hidden="true"></span>
-						</a>
+						</div>
 					</article>
 				))
 			}

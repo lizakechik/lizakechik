@@ -1,17 +1,19 @@
 ---
 import "../styles/global.css";
-
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
 	title?: string;
 	description?: string;
 	bodyClass?: string;
+	noindex?: boolean;
 }
 
 const {
 	title = "Liza Kechik",
 	description = "Product Manager",
 	bodyClass,
+	noindex = false,
 } = Astro.props;
 ---
 
@@ -31,7 +33,11 @@ const {
 			content={description}
 		/>
 
+		{noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
+
 		<title>{title}</title>
+
+		<ClientRouter />
 
 		<link rel="icon" href="/favicon.svg?v=2" />
 
@@ -49,9 +55,18 @@ const {
 		<slot />
 
 		<script>
-			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+			let revealObserver: IntersectionObserver | undefined;
 
-			if (!reduceMotion.matches) {
+			const initRevealAnimations = () => {
+				if (revealObserver) {
+					revealObserver.disconnect();
+					revealObserver = undefined;
+				}
+
+				const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+				if (reduceMotion.matches) return;
+
 				const revealSelectors = [
 					".header-inner",
 					".hero-content > *",
@@ -67,10 +82,17 @@ const {
 					".about-intro-image",
 					".about-background__heading",
 					".about-background__item",
+					".about-now__kicker",
+					".about-now__heading",
+					".about-now__content",
 					".stories-intro__label",
 					".stories-intro__heading",
 					".stories-intro__content",
 					".story-item",
+					".contact-intro__label",
+					".contact-intro__heading",
+					".contact-intro__content",
+					".contact-method",
 					".story-header__content > *",
 					".story-header__divider",
 					".story-content__layout > :not(blockquote)",
@@ -95,13 +117,13 @@ const {
 				});
 
 				if ("IntersectionObserver" in window) {
-					const observer = new IntersectionObserver(
+					revealObserver = new IntersectionObserver(
 						(entries) => {
 							entries.forEach((entry) => {
 								if (!entry.isIntersecting) return;
 
 								entry.target.classList.add("is-visible");
-								observer.unobserve(entry.target);
+								revealObserver?.unobserve(entry.target);
 							});
 						},
 						{
@@ -110,7 +132,7 @@ const {
 						},
 					);
 
-					revealElements.forEach((element) => observer.observe(element));
+					revealElements.forEach((element) => revealObserver?.observe(element));
 				} else {
 					revealElements.forEach((element) => element.classList.add("is-visible"));
 				}
@@ -131,7 +153,10 @@ const {
 						image.addEventListener("error", showImage, { once: true });
 					}
 				});
-			}
+			};
+
+			initRevealAnimations();
+			document.addEventListener("astro:after-swap", initRevealAnimations);
 		</script>
 	</body>
 </html>
